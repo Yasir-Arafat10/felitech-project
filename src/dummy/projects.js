@@ -9,6 +9,8 @@ const projects = [
         },
         link:'',
         stack:[],
-        sortIndex:1
+        sortIndex:1,
+        imgLink:[],
+        videoLink: ""
     }
 ];
