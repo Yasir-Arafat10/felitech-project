@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="filter.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="container">
+    <h1>Our Products</h1>
+    <div class="product-filters">
+      <button data-filter="all">All</button>
+      <button data-filter="web-app">Web Apps</button>
+      <button data-filter="website">Websites</button>
+      <button data-filter="dashboard">Dashboards</button>
+    </div>
+
+    <div class="project-grid" id="productGrid">
+      <div class="card web-app">
+        <img src="https://via.placeholder.com/300x200" alt="Web App">
+        <h3>Task Manager</h3>
+        <p>Full-featured task management app.</p>
+      </div>
+      <div class="card website">
+        <img src="https://via.placeholder.com/300x200" alt="Website">
+        <h3>Portfolio Site</h3>
+        <p>Responsive portfolio website for designers.</p>
+      </div>
+      <div class="card dashboard">
+        <img src="https://via.placeholder.com/300x200" alt="Dashboard">
+        <h3>Finance Dashboard</h3>
+        <p>Real-time financial data dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 YourBrand. All rights reserved.</p>
+  </footer>
+</body>
+</html>

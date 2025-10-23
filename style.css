@@ -1,0 +1,443 @@
+        :root {
+          --primary: #2563eb;
+          --accent: #0ea5e9;
+          --highlight: #e0f2fe;
+          --text: #1e293b;
+          --background: #f8fafc;
+          --card-bg: #ffffff;
+          --muted: #64748b;
+        }
+
+        @font-face {
+          font-family: 'montserrat';
+          src: url(./fonts/Montserrat/Montserrat-Italic-VariableFont_wght.ttf);
+        }
+
+        @font-face {
+          font-family: 'beast-energy';
+          src: url(./fonts/break_brush/Break\ Brush.ttf);
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          /* background: var(--background); */
+          color: var(--text);
+        }
+
+        .navbar {
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgb(120, 181, 255, 0.7), rgba(255, 255, 255, 0.8));
+          backdrop-filter: blur(6px);
+          padding: 1rem 2rem;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: sticky;
+          width: 100%;
+          top: 0;
+          z-index: 1000;
+          border-bottom: #2563eb solid 1px;
+          background-position: 0;
+          animation: run 5s infinite linear;
+          transition: all 0.3s ease;
+        }
+
+        @keyframes run {
+          0% {
+            background-position: 0;
+          }
+
+          33% {
+            background-position: 500px;
+          }
+
+          66% {
+            background-position: 1000px;
+          }
+
+          100% {
+            background-position: 1500px;
+          }
+        }
+
+
+        .logo {
+          font-family: 'montserrat';
+        }
+
+        .navbar a {
+          color: var(--text);
+          text-decoration: none;
+          margin: 0 1rem;
+          font-weight: 500;
+          position: relative;
+        }
+
+        .navbar a:hover {
+          color: var(--accent);
+        }
+
+        .navbar a::after {
+          content: '';
+          position: absolute;
+          width: 0%;
+          height: 2px;
+          background: var(--accent);
+          left: 0;
+          bottom: -5px;
+          transition: 0.3s;
+        }
+
+        .navbar a:hover::after {
+          width: 100%;
+        }
+
+        .logo a {
+          font-weight: 800;
+          color: var(--primary);
+          font-size: 1.25rem;
+        }
+
+        .dropdown {
+          position: relative;
+          display: inline-block;
+        }
+
+        .dropdown-content {
+          display: none;
+          position: absolute;
+          background-color: var(--card-bg);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+          padding: 1rem;
+          border-radius: 8px;
+          min-width: 210px;
+          top: 100%;
+          left: 0;
+          z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-content {
+          display: block;
+        }
+
+        .dropdown-content div {
+          padding: 0.5rem;
+          font-size: 0.95rem;
+          transition: 0.3s;
+          font-size: 14px;
+        }
+
+        .dropdown-content div:hover {
+          color: var(--accent);
+          cursor: pointer;
+        }
+
+        .header {
+          background: linear-gradient(to right, var(--primary), var(--accent));
+          color: white;
+          padding: 5rem 2rem;
+          text-align: center;
+          animation: fadeIn 2s ease-in-out;
+          height: 500px;
+          /* text-align: center; */
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+
+          to {
+            opacity: 1;
+          }
+        }
+
+        .header h1 {
+          font-size: 3rem;
+          margin-top: 60px;
+          font-family: 'beast-energy';
+          margin-bottom: 1rem;
+          font-size: 60px;
+          animation: slideUp 1.5s ease-out;
+        }
+
+        @keyframes slideUp {
+          from {
+            transform: translateY(-50px);
+            opacity: 0;
+          }
+
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        .header p {
+          font-size: 1.2rem;
+          margin-bottom: 2rem;
+          opacity: 0.95;
+        }
+
+        .animated-button {
+          position: absolute;
+          top: 45%;
+          left: 40%;
+          width: 300px;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          padding: 16px 36px;
+          border: 4px solid;
+          border-color: transparent;
+          font-size: 16px;
+          background-color: inherit;
+          border-radius: 100px;
+          font-weight: 600;
+          color: var(--card-bg);
+          box-shadow: 0 0 0 2px var(--card-bg);
+          cursor: pointer;
+          overflow: hidden;
+          transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .animated-button svg {
+          position: absolute;
+          width: 24px;
+          fill: var(--card-bg);
+          z-index: 9;
+          transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .animated-button .arr-1 {
+          right: 16px;
+        }
+
+        .animated-button .arr-2 {
+          left: -25%;
+        }
+
+        .animated-button .circle {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 20px;
+          height: 20px;
+          background-color: var(--card-bg);
+          border-radius: 50%;
+          opacity: 0;
+          transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .animated-button .text {
+          position: relative;
+          z-index: 1;
+          transform: translateX(-12px);
+          transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .animated-button:hover {
+          box-shadow: 0 0 0 12px transparent;
+          color: var(--primary);
+          border-radius: 12px;
+        }
+
+        .animated-button:hover .arr-1 {
+          right: -25%;
+        }
+
+        .animated-button:hover .arr-2 {
+          left: 16px;
+        }
+
+        .animated-button:hover .text {
+          transform: translateX(12px);
+        }
+
+        .animated-button:hover svg {
+          fill: var(--primary);
+        }
+
+        .animated-button:active {
+          scale: 0.95;
+          box-shadow: 0 0 0 4px var(--card-bg);
+        }
+
+        .animated-button:hover .circle {
+          width: 220px;
+          height: 220px;
+          opacity: 1;
+        }
+
+
+        /* .btn-primary {
+          background: white;
+          color: var(--primary);
+          padding: 0.75rem 1.5rem;
+          border: none;
+          border-radius: 8px;
+          font-weight: bold;
+          font-size: 1rem;
+          cursor: pointer;
+          transition: background 0.3s;
+          text-decoration: none;
+        }
+
+        .btn-primary:hover {
+          background: var(--highlight);
+          color: var(--text);
+        } */
+
+        .section {
+          padding: 3rem 2rem;
+          max-width: 1100px;
+          margin: auto;
+        }
+
+        .section h2 {
+          font-size: 2rem;
+          margin-bottom: 2rem;
+          text-align: center;
+        }
+
+        .card-grid {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 2.5rem;
+          justify-content: center;
+        }
+
+        .card {
+          width: 300px;
+          background: var(--card-bg);
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+          transition: transform 0.3s ease;
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .card img {
+          width: 100%;
+          height: 260px;
+          object-fit: cover;
+        }
+
+        .card:hover {
+          transform: translateY(-5px);
+        }
+
+        .card-content {
+          padding: 1rem;
+          text-align: center;
+        }
+
+        .card-title {
+          font-size: 1.25rem;
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+          font-size: 0.95rem;
+          color: var(--muted);
+          margin-bottom: 1rem;
+        }
+
+        .card-link {
+          display: none;
+          background: var(--accent);
+          color: white;
+          padding: 0.4rem 1rem;
+          border-radius: 20px;
+          font-size: 0.9rem;
+          text-decoration: none;
+        }
+
+        .card:hover .card-link {
+          display: inline-block;
+        }
+
+        .testimonial {
+          width: 300px;
+          background: var(--card-bg);
+          text-align: center;
+          padding: 2rem;
+          border-radius: 16px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .testimonial img {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          object-fit: cover;
+          margin-bottom: 1rem;
+        }
+
+        .testimonial-content {
+          font-style: italic;
+          color: var(--muted);
+        }
+
+        .trust {
+          background: linear-gradient(to right, var(--primary), var(--accent));
+          color: white;
+          text-align: center;
+          padding: 3rem 2rem;
+        }
+
+        .trust h2 {
+          color: white;
+        }
+
+        .icon-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 2rem;
+          margin-top: 2rem;
+        }
+
+        .icon-item {
+          background: var(--highlight);
+          color: var(--text);
+          padding: 1.5rem;
+          border-radius: 12px;
+          font-weight: 500;
+        }
+
+        .cta-section {
+          background: var(--highlight);
+          color: var(--text);
+          text-align: center;
+          padding: 2rem;
+          font-size: 1.25rem;
+          font-weight: 600;
+          margin-top: 2rem;
+        }
+
+        .cta-section a {
+          color: var(--primary);
+          text-decoration: underline;
+        }
+
+        .footer {
+          background: var(--card-bg);
+          color: var(--muted);
+          text-align: center;
+          padding: 1.5rem;
+          font-size: 0.9rem;
+          margin-top: 3rem;
+        }
